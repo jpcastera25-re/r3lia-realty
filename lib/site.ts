@@ -39,7 +39,8 @@ export const site = {
       "Ask questions as you think through the next step."
     ],
     availability:
-      "Agent workspaces and portals are not currently available to agents at other brokerages.",
+      "HAVN is designed for invited real estate agents, including agents at other brokerages, to share buyer workspaces while staying with their own brokerages. Agent workspace access is currently limited to HAVN’s internal team. The invitation flow offers three free buyer workspaces before HAVN account setup.",
+    afterThreeWorkspacesUrl: "https://havnway.com/about#after-three-workspaces",
     cta: { label: "Visit HAVN", href: "https://havnway.com" }
   },
 

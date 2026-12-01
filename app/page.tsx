@@ -148,6 +148,11 @@ export default function Home() {
               {site.havn.operatorStatement}
             </p>
             <p className="mt-4 text-sm leading-relaxed text-espresso/85">{site.havn.availability}</p>
+            <p className="mt-4 text-sm">
+              <a href={site.havn.afterThreeWorkspacesUrl} className="underline decoration-brass underline-offset-4 transition hover:text-charcoal">
+                What happens after three free workspaces?
+              </a>
+            </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link
                 href="/havn"

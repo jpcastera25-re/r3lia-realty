@@ -56,6 +56,11 @@ export default function HavnPage() {
           <div className="rounded-3xl border border-brass/30 bg-brass/10 p-8 md:p-10">
             <h2 className="font-serif text-2xl text-charcoal">Availability</h2>
             <p className="mt-4 text-sm leading-relaxed text-espresso/85">{havn.availability}</p>
+            <p className="mt-4 text-sm">
+              <a href={havn.afterThreeWorkspacesUrl} className="underline decoration-brass underline-offset-4 transition hover:text-charcoal">
+                What happens after three free workspaces?
+              </a>
+            </p>
             <p className="mt-5 text-sm">
               <a href={`mailto:${site.contact.email}`} className="underline decoration-brass underline-offset-4 transition hover:text-charcoal">
                 {site.contact.email}
@@ -72,6 +77,9 @@ export default function HavnPage() {
         </h2>
         <p className="mt-5 max-w-3xl text-espresso/85">
           {havn.operatorStatement}
+        </p>
+        <p className="mt-4 max-w-3xl text-espresso/85">
+          Any brokerage relationship with R3LIA Realty is established separately from using HAVN.
         </p>
         <p className="mt-4 max-w-3xl text-xs text-espresso/70">{site.legal.licenseLine}</p>
         <h2 className="mt-10 font-serif text-2xl text-charcoal">Agent visibility and privacy</h2>
