@@ -39,7 +39,7 @@ export const site = {
       "Ask questions as you think through the next step."
     ],
     availability:
-      "HAVN is designed for invited real estate agents, including agents at other brokerages, to share buyer workspaces while staying with their own brokerages. Agent workspace access is currently limited to HAVN’s internal team. The invitation flow offers three free buyer workspaces before HAVN account setup.",
+      "Agent access to HAVN is available by personalized invitation. Invited agents, including agents at other brokerages, can create and share three free buyer workspaces before setting up a HAVN account. Agents stay with their own brokerages.",
     afterThreeWorkspacesUrl: "https://havnway.com/about#after-three-workspaces",
     cta: { label: "Visit HAVN", href: "https://havnway.com" }
   },
