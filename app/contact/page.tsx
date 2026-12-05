@@ -12,17 +12,17 @@ export default function ContactPage() {
   const { email, phone, phoneHref } = site.contact;
 
   return (
-    <section className="page-intro">
+    <section className={"page-intro " + styles.contactPage} aria-labelledby="contact-title">
       <div className={"site-container " + styles.layout}>
         <div className={styles.intro}>
           <p className="section-label">Contact</p>
-          <h1 className="page-title">Connect with R3LIA.</h1>
-          <p className="section-copy">
-            Get in touch about HAVN, working together, or how we approach real estate technology.
+          <h1 className="page-title" id="contact-title">What could <em>work better?</em></h1>
+          <p className={"section-copy " + styles.copy}>
+            Ask us about HAVN, or tell us what you keep doing twice when you work with a buyer.
           </p>
           <address className={styles.direct}>
-            <a href={"mailto:" + email}>{email}</a>
-            <a href={phoneHref}>{phone}</a>
+            <a className="text-link" href={"mailto:" + email}>{email}</a>
+            <a className="text-link" href={phoneHref}>{phone}</a>
           </address>
         </div>
         <InquiryForm />

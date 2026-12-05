@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Baskervville";
+  src: url("./fonts/baskervville-italic-latin.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #141e2a;
@@ -63,7 +71,7 @@ main:focus,
 }
 
 .site-container {
-  width: min(100% - 6rem, 72rem);
+  width: min(100% - clamp(3rem, 9vw, 9rem), 84rem);
   margin-inline: auto;
 }
 
@@ -74,30 +82,30 @@ main:focus,
 
 .header-inner {
   display: flex;
-  min-height: 5rem;
+  min-height: 5.5rem;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-bottom: 1px solid #34434c;
+  border-bottom: 1px solid #445052;
 }
 
 .wordmark {
   display: inline-flex;
   width: fit-content;
   align-items: baseline;
-  gap: .55rem;
-  font-size: 1.4rem;
+  gap: .65rem;
+  font-size: 2.3rem;
   font-weight: 800;
-  letter-spacing: .02em;
+  letter-spacing: -.06em;
   line-height: 1;
   white-space: nowrap;
 }
 
 .wordmark-secondary {
   color: #c1ccc9;
-  font-size: .75rem;
+  font-size: .76rem;
   font-weight: 700;
-  letter-spacing: .13em;
+  letter-spacing: .16em;
   text-transform: uppercase;
 }
 
@@ -127,14 +135,6 @@ main:focus,
   color: var(--accent-light);
   text-decoration: underline;
   text-underline-offset: .4rem;
-}
-
-.page-title {
-  font-size: clamp(3.25rem, 6.25vw, 5.75rem);
-  font-weight: 750;
-  letter-spacing: -.075em;
-  line-height: .99;
-  text-wrap: balance;
 }
 
 .action-row {
@@ -192,10 +192,6 @@ main:focus,
   text-transform: uppercase;
 }
 
-.section-copy {
-  color: var(--muted);
-}
-
 .text-link {
   display: inline-flex;
   min-height: 44px;
@@ -222,10 +218,21 @@ main:focus,
   max-width: 56rem;
   margin-top: .55rem;
   font-size: clamp(3.05rem, 7vw, 5.35rem);
-  text-wrap: initial;
+  font-weight: 650;
+  letter-spacing: -.061em;
+  line-height: 1.025;
+  text-wrap: balance;
+}
+
+.page-title em {
+  color: #345c49;
+  font-family: "Baskervville", Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -.05em;
 }
 
 .section-copy {
+  color: var(--muted);
   max-width: 42rem;
   margin-top: 1.15rem;
   font-size: 1.12rem;
@@ -240,7 +247,7 @@ main:focus,
 }
 
 .site-footer {
-  padding-block: 3.25rem 1.5rem;
+  padding-block: clamp(2.6rem, 4.5vw, 4.6rem) 1.6rem;
   background: var(--ink);
   color: var(--paper);
   font-size: .9rem;
@@ -248,15 +255,16 @@ main:focus,
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.15fr .65fr 1fr;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr) minmax(0, 1fr);
   gap: 2rem;
-  padding-bottom: 2rem;
+  padding-bottom: clamp(1.75rem, 3.5vw, 3rem);
 }
 
 .footer-identity {
-  max-width: 18rem;
+  max-width: 21rem;
   margin-top: .95rem;
   color: #ccd8d3;
+  font-size: .97rem;
 }
 
 .footer-links {
@@ -289,30 +297,27 @@ main:focus,
   margin-left: auto;
 }
 
-@media (max-width: 900px) {
-  .site-container {
-    width: calc(100% - 3rem);
-  }
-}
-
-@media (max-width: 650px) {
+@media (max-width: 700px) {
   .site-container {
     width: calc(100% - 2.5rem);
   }
 
   .header-inner {
-    min-height: 4.35rem;
+    min-height: 4.2rem;
+    border: 0;
     gap: .65rem;
   }
 
   .wordmark {
     flex-direction: column;
-    gap: .2rem;
-    font-size: 1.2rem;
+    align-items: flex-start;
+    gap: .15rem;
+    font-size: 1.68rem;
   }
 
   .wordmark-secondary {
-    font-size: .63rem;
+    font-size: .62rem;
+    letter-spacing: .17em;
   }
 
   .primary-nav {
@@ -324,13 +329,32 @@ main:focus,
   }
 
   .footer-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 1.45rem 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.35rem;
     padding-bottom: 1.5rem;
   }
 
-  .footer-grid address {
-    grid-column: 1 / -1;
+  .footer-grid nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .3rem 1.4rem;
+    align-items: center;
+    padding-block: .65rem;
+    border-block: 1px solid #3a4c53;
+  }
+
+  .footer-grid nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+
+  .footer-identity {
+    margin-top: .65rem;
+  }
+
+  .footer-links {
+    gap: .3rem;
   }
 
   .footer-bottom {

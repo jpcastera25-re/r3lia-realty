@@ -1,58 +1,77 @@
-.action {
-  margin-top: 1.75rem;
+.intro {
+  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.intro :global(.section-label) {
+  color: var(--accent-light);
+}
+
+.intro :global(.page-title) {
+  max-width: 13ch;
+  margin-top: .9rem;
+  text-wrap: balance;
+}
+
+.intro :global(.page-title) em {
+  color: var(--accent-light);
+}
+
+.intro :global(.section-copy) {
+  max-width: 35rem;
+  color: #d9e1dd;
+}
+
+.intro :focus-visible {
+  outline-color: var(--accent-light);
 }
 
 .details {
-  padding-block: 0 clamp(3.5rem, 8vw, 7rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 6vw, 5.5rem);
 }
 
-.details section {
+.detail {
   display: grid;
-  grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(12rem, .75fr) minmax(0, 1.25fr);
   align-items: start;
-  gap: 1.5rem 3.5rem;
-  padding-block: 2.5rem;
-  border-top: 1px solid rgb(20 30 42 / 16%);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(1.65rem, 4vw, 2.65rem);
 }
 
-.details h2 {
-  margin: 0;
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
+.detail + .detail {
+  border-top: 1px solid var(--rule);
 }
 
-.details h3 {
-  margin: 0 0 0.5rem;
-  font-size: 1.125rem;
-  font-weight: 600;
+.detail h2 {
+  max-width: 18ch;
+  font-size: clamp(1.45rem, 2.5vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.13;
 }
 
-.details p {
-  max-width: 42rem;
-  margin: 0 0 0.75rem;
-  color: #4d5b63;
-  line-height: 1.65;
+.detail p {
+  max-width: 41rem;
+  color: var(--muted);
 }
 
-.details a {
-  color: #286651;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.detail :global(.text-link) {
+  margin-top: .35rem;
 }
 
-.disclosureList {
-  display: grid;
-  justify-items: start;
-  gap: 1.5rem;
+.license {
+  margin-top: .65rem;
+  font-weight: 650;
 }
 
 @media (max-width: 42rem) {
-  .details section {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-    padding-block: 1.75rem;
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .7rem;
+  }
+
+  .detail h2 {
+    max-width: none;
   }
 }

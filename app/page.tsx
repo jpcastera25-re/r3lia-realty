@@ -52,14 +52,14 @@ export default function HomePage() {
       </section>
 
       <section className="product-section" aria-labelledby="product-title">
-        <div className="home-measure">
+        <div className="site-container">
           <div className="product-byline">
-            <p><strong>HAVN</strong><span>Built by R3LIA</span></p>
+            <p><strong>HAVN</strong> is the buyer decision workspace R3LIA built to help buyers compare homes against what matters to them.</p>
             <span>Demo workspace</span>
           </div>
           <div className="product-lead">
             <h2 id="product-title">Is the fourth bedroom worth another <em>$66,000?</em></h2>
-            <p>Two homes made the shortlist. HAVN puts their differences beside what the buyer said mattered, so the next conversation can start there.</p>
+            <p>This buyer needs <strong>at least four bedrooms.</strong> Cypress Lane and Palm Court are the two homes on their shortlist.</p>
           </div>
           <div className="home-product-gallery">
             <figure className="shortlist-view">
@@ -71,8 +71,6 @@ export default function HomePage() {
               </div>
             </figure>
             <div className="decision-view">
-              <h3>What matters to this buyer?</h3>
-              <p>Four bedrooms is the minimum. Palm Court meets it. Cypress Lane comes in $66,000 lower, one bedroom short.</p>
               <picture>
                 <source media="(min-width: 701px) and (max-width: 979px)" srcSet="/images/havn-minimum-desktop.webp" width={1124} height={366} />
                 <Image src="/images/havn-minimum-mobile.webp" width={632} height={582} unoptimized
@@ -85,12 +83,17 @@ export default function HomePage() {
       </section>
 
       <section className="approach-section" id="approach" aria-labelledby="approach-title" tabIndex={-1}>
-        <div className="home-measure approach-spread">
-          <p className="section-label">Our approach</p>
-          <div>
-            <h2 id="approach-title">A buyer sends an agent five homes. By Friday, the hardest thing to find is why two of them mattered.</h2>
-            <p>That’s the part of real estate we build for. When the reasons stay with the shortlist, an agent can pick up the conversation where it ended. The next call can go to the question that’s still open, instead of piecing the search back together.</p>
-            <Link className="text-link" href="/contact">Contact R3LIA</Link>
+        <div className="site-container">
+          <p className="section-label">Why we build</p>
+          <div className="approach-spread">
+            <h2 id="approach-title">On Monday, a buyer sends their agent five homes. By Friday, the hardest thing to find is <em>why two of them mattered.</em></h2>
+            <div className="approach-note">
+              <p>We start with the work people keep having to do twice. When a buyer has already explained what matters, their agent should be able to start the next conversation there.</p>
+              <div className="approach-invitation">
+                <p>Have a question about HAVN or a task you keep repeating in your own workflow?</p>
+                <Link className="button button-primary" href="/contact">Contact R3LIA</Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>
