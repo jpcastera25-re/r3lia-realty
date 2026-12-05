@@ -1,51 +1,34 @@
 import type { Metadata } from "next";
-import "./globals.css";
-import { Header } from "@/components/Header";
+import localFont from "next/font/local";
 import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { site } from "@/lib/site";
-import { highland } from "@/lib/properties";
+import "./globals.css";
 
-const globalDescription =
-  "R3LIA Realty provides luxury real estate advisory and property marketing for consequential residential decisions.";
-
-const globalOgDescription =
-  "Luxury real estate advisory and property marketing for consequential residential decisions.";
+const manrope = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "400 800",
+  variable: "--font-manrope",
+  display: "swap"
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | ${site.tagline}`,
+    default: `${site.name} | ${site.headline}`,
     template: `%s | ${site.name}`
   },
-  description: globalDescription,
-  robots: { index: true, follow: true },
-  openGraph: {
-    title: `${site.name} | ${site.tagline}`,
-    description: globalOgDescription,
-    type: "website",
-    url: site.url,
-    siteName: site.name,
-    images: [
-      {
-        url: highland.currentOfferingImage,
-        alt: highland.currentOfferingImageAlt
-      }
-    ]
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} | ${site.tagline}`,
-    description: globalOgDescription,
-    images: [highland.currentOfferingImage]
-  }
+  description: site.description,
+  icons: { icon: "/icon.svg" }
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className="bg-ivory text-espresso antialiased">
+    <html lang="en" className={manrope.variable}>
+      <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
     </html>
