@@ -1,0 +1,58 @@
+.action {
+  margin-top: 1.75rem;
+}
+
+.details {
+  padding-block: 0 clamp(3.5rem, 8vw, 7rem);
+}
+
+.details section {
+  display: grid;
+  grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1.25fr);
+  align-items: start;
+  gap: 1.5rem 3.5rem;
+  padding-block: 2.5rem;
+  border-top: 1px solid rgb(20 30 42 / 16%);
+}
+
+.details h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.details h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.details p {
+  max-width: 42rem;
+  margin: 0 0 0.75rem;
+  color: #4d5b63;
+  line-height: 1.65;
+}
+
+.details a {
+  color: #286651;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.disclosureList {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+}
+
+@media (max-width: 42rem) {
+  .details section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-block: 1.75rem;
+  }
+}

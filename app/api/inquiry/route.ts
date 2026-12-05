@@ -3,84 +3,83 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export async function POST(req: NextRequest) {
-  let body: Record<string, string>;
+function readField(body: Record<string, unknown>, field: string) {
+  const value = body[field];
+  return typeof value === "string" ? value.trim() : "";
+}
 
-  try {
-    body = await req.json();
-  } catch {
+const htmlEntities: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+};
+
+function escapeHtml(value: string) {
+  return value.replace(/[&<>"']/g, (character) => htmlEntities[character]);
+}
+
+export async function POST(req: NextRequest) {
+  const body: unknown = await req.json().catch(() => null);
+
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
     return NextResponse.json({ message: "Invalid request body." }, { status: 400 });
   }
 
-  const {
-    fullName,
-    email,
-    phone,
-    inquiryRole,
-    inquiryIntent,
-    preferredShowingWindow,
-    message,
-    companyWebsite,
-    sourcePage
-  } = body;
+  const fields = body as Record<string, unknown>;
 
-  // Honeypot — silently succeed if filled
-  if (companyWebsite) {
+  // Report success to automated submissions without contacting the provider.
+  if (readField(fields, "companyWebsite")) {
     return NextResponse.json({ ok: true });
   }
 
-  if (!fullName || !email) {
-    return NextResponse.json({ message: "Name and email are required." }, { status: 400 });
+  const fullName = readField(fields, "fullName");
+  const email = readField(fields, "email");
+  const message = readField(fields, "message");
+
+  if (
+    !fullName ||
+    fullName.length > 120 ||
+    email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+$/.test(email) ||
+    !message ||
+    message.length > 4000
+  ) {
+    return NextResponse.json(
+      { message: "Provide your name, a valid email address, and a message." },
+      { status: 400 }
+    );
   }
 
-  const token =
-    process.env.POSTMARK_SERVER_TOKEN ?? process.env.POSTMARK_API_KEY;
+  const token = process.env.POSTMARK_SERVER_TOKEN ?? process.env.POSTMARK_API_KEY;
 
   if (!token) {
     return NextResponse.json(
-      {
-        message: `Inquiry routing is not configured yet. Please email ${site.contact.email} directly.`
-      },
+      { message: "We couldn’t send your message. Please email " + site.contact.email + " directly." },
       { status: 503 }
     );
   }
 
-  const fromEmail =
-    process.env.POSTMARK_FROM_EMAIL ?? `R3LIA Realty <jp@r3liarealty.com>`;
-  const toEmail = process.env.INQUIRY_TO_EMAIL ?? site.contact.email;
-  const messageStream = process.env.POSTMARK_MESSAGE_STREAM ?? "outbound";
+  const topic = readField(fields, "inquiryIntent").replace(/\s+/g, " ").slice(0, 120) || "General inquiry";
+  const source = readField(fields, "sourcePage").slice(0, 120) || "Website";
+  const phone = readField(fields, "phone").slice(0, 50);
+  const lines = [
+    ["Source", source],
+    ["Name", fullName],
+    ["Email", email],
+    ["Topic", topic]
+  ];
+  if (phone) {
+    lines.push(["Phone", phone]);
+  }
 
-  const subject = `[R3LIA] ${inquiryIntent ?? "Inquiry"} — ${fullName} (${inquiryRole ?? "Unknown"})`;
+  const textBody = lines.map(([key, value]) => key + ": " + value).join("\n") + "\n\nMessage:\n" + message;
+  const htmlBody = '<div style="font-family:sans-serif">' +
+    lines.map(([key, value]) => "<p><strong>" + key + ":</strong> " + escapeHtml(value) + "</p>").join("") +
+    '<p><strong>Message</strong></p><p style="white-space:pre-wrap">' + escapeHtml(message) + "</p></div>";
 
-  const textBody = [
-    `Source: ${sourcePage || "Website"}`,
-    "",
-    `Name: ${fullName}`,
-    `Email: ${email}`,
-    `Phone: ${phone || "—"}`,
-    `Inquiry Role: ${inquiryRole || "—"}`,
-    `Inquiry Intent: ${inquiryIntent || "—"}`,
-    `Preferred Showing Window: ${preferredShowingWindow || "—"}`,
-    "",
-    "Message:",
-    message || "—"
-  ].join("\n");
-
-  const htmlBody = `
-<table style="font-family:sans-serif;font-size:14px;color:#322a25;max-width:600px;width:100%">
-  <tr><td style="padding:0 0 8px"><strong>Source:</strong> ${sourcePage || "Website"}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Name:</strong> ${fullName}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Email:</strong> ${email}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Phone:</strong> ${phone || "—"}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Inquiry Role:</strong> ${inquiryRole || "—"}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Inquiry Intent:</strong> ${inquiryIntent || "—"}</td></tr>
-  <tr><td style="padding:0 0 8px"><strong>Preferred Showing Window:</strong> ${preferredShowingWindow || "—"}</td></tr>
-  <tr><td style="padding:16px 0 4px"><strong>Message:</strong></td></tr>
-  <tr><td style="padding:0;white-space:pre-wrap">${message || "—"}</td></tr>
-</table>
-`.trim();
-
-  const postmarkRes = await fetch("https://api.postmarkapp.com/email", {
+  const response = await fetch("https://api.postmarkapp.com/email", {
     method: "POST",
     headers: {
       Accept: "application/json",
@@ -88,21 +87,19 @@ export async function POST(req: NextRequest) {
       "X-Postmark-Server-Token": token
     },
     body: JSON.stringify({
-      From: fromEmail,
-      To: toEmail,
-      Subject: subject,
+      From: process.env.POSTMARK_FROM_EMAIL ?? "R3LIA Realty <" + site.contact.email + ">",
+      To: process.env.INQUIRY_TO_EMAIL ?? site.contact.email,
+      Subject: "[R3LIA] " + topic + " — " + fullName.replace(/\s+/g, " "),
       HtmlBody: htmlBody,
       TextBody: textBody,
       ReplyTo: email,
-      MessageStream: messageStream
+      MessageStream: process.env.POSTMARK_MESSAGE_STREAM ?? "outbound"
     })
-  });
+  }).catch(() => null);
 
-  if (!postmarkRes.ok) {
+  if (!response?.ok) {
     return NextResponse.json(
-      {
-        message: `Inquiry routing failed. Please email ${site.contact.email} directly.`
-      },
+      { message: "We couldn’t send your message. Please email " + site.contact.email + " directly." },
       { status: 502 }
     );
   }
