@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import "./home.css";
 import { pageMetadata, site } from "@/lib/site";
 
 export const metadata = pageMetadata({
@@ -7,21 +8,6 @@ export const metadata = pageMetadata({
   description: site.description,
   path: "/"
 });
-
-const principles = [
-  {
-    title: "Make decisions clearer.",
-    text: "A buyer returns to the shortlist and can see why a home made it there. The next decision starts with what they already learned."
-  },
-  {
-    title: "Keep people in sync.",
-    text: "An agent picks up the conversation with the question the buyer sent and the home it came from. Both know what needs an answer."
-  },
-  {
-    title: "Reduce repetitive work.",
-    text: "Keep the homes and questions together so the next conversation can move forward without piecing everything back together from texts and tabs."
-  }
-];
 
 const organization = {
   "@context": "https://schema.org",
@@ -48,93 +34,63 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} />
       <section className="hero" aria-labelledby="home-title">
-        <div className="site-container hero-inner">
+        <div className="hero-spread">
           <div className="hero-copy">
-            <h1 id="home-title">Real estate, designed to <span>work better.</span></h1>
+            <h1 id="home-title">Real estate, <span>designed to </span><em>work better.</em></h1>
             <p>{site.description}</p>
             <div className="action-row">
               <a className="button button-accent" href={site.havn.url}>Explore HAVN</a>
               <a className="button button-ghost" href="#approach">Why we build</a>
             </div>
           </div>
-          <div className="hero-graphic" aria-hidden="true">
-            <div className="hero-grid" />
-            <div className="hero-frame hero-frame-back"><i /></div>
-            <div className="hero-frame hero-frame-middle"><i /></div>
-            <div className="hero-frame hero-frame-front registration-frame">
-              <span className="hero-graphic-lines" />
-              <i />
-            </div>
-          </div>
+          <picture className="table-photograph">
+            <source media="(max-width: 700px)" srcSet="/images/at-the-table-phone.webp" />
+            <Image src="/images/at-the-table.webp" width={1536} height={1024} loading="eager" fetchPriority="high" unoptimized
+              alt="Two home photos lie beside a floor plan as an agent points out a bedroom to a buyer." />
+          </picture>
         </div>
       </section>
 
       <section className="product-section" aria-labelledby="product-title">
-        <div className="site-container">
-          <div className="product-heading">
-            <div>
-              <p className="section-label">Built by R3LIA</p>
-              <h2 id="product-title">HAVN</h2>
-            </div>
-            <div className="product-summary">
-              <h3>A workspace for buying a home.</h3>
-              <p>{site.havn.summary}</p>
+        <div className="home-measure">
+          <div className="product-byline">
+            <p><strong>HAVN</strong><span>Built by R3LIA</span></p>
+            <span>Demo workspace</span>
+          </div>
+          <div className="product-lead">
+            <h2 id="product-title">Is the fourth bedroom worth another <em>$66,000?</em></h2>
+            <p>Two homes made the shortlist. HAVN puts their differences beside what the buyer said mattered, so the next conversation can start there.</p>
+          </div>
+          <div className="home-product-gallery">
+            <figure className="shortlist-view">
+              <Image className="desktop-homes" src="/images/havn-homes-desktop.webp" width={1632} height={950} unoptimized
+                alt="HAVN Compare shows 24 Cypress Lane at $389,000 with three bedrooms and 18 Palm Court at $455,000 with four." />
+              <div className="phone-homes">
+                <Image src="/images/havn-cypress-phone.webp" width={630} height={689} unoptimized alt="24 Cypress Lane, a sage ranch with three bedrooms, listed at $389,000." />
+                <Image src="/images/havn-palm-phone.webp" width={630} height={689} unoptimized alt="18 Palm Court, a cream tile-roof house with four bedrooms, listed at $455,000." />
+              </div>
+            </figure>
+            <div className="decision-view">
+              <h3>What matters to this buyer?</h3>
+              <p>Four bedrooms is the minimum. Palm Court meets it. Cypress Lane comes in $66,000 lower, one bedroom short.</p>
+              <picture>
+                <source media="(min-width: 701px) and (max-width: 979px)" srcSet="/images/havn-minimum-desktop.webp" width={1124} height={366} />
+                <Image src="/images/havn-minimum-mobile.webp" width={632} height={582} unoptimized
+                  alt="HAVN checks the saved four-bedroom minimum against both homes. Cypress Lane is marked Not Met and Palm Court is marked Supported." />
+              </picture>
               <a className="text-link" href={site.havn.url}>Open HAVN</a>
             </div>
           </div>
-          <figure className="product-figure">
-            <div className="product-board">
-              <div className="product-board-label">
-                <span>HAVN Compare</span>
-                <span>Demo workspace</span>
-              </div>
-              <div className="product-frame registration-frame">
-                <picture>
-                  <source media="(max-width: 650px)" srcSet="/images/havn-compare-mobile.webp" width={716} height={1576} />
-                  <Image
-                    src="/images/havn-compare-desktop.webp"
-                    alt="HAVN Compare highlights the price and bedroom differences between two demo homes and checks each against a saved four-bedroom minimum."
-                    width={1632}
-                    height={1118}
-                    unoptimized
-                  />
-                </picture>
-              </div>
-            </div>
-            <figcaption className="product-caption">
-              <strong>See what the extra bedroom costs.</strong>
-              <span>In this example, the four-bedroom home costs $66,000 more. HAVN shows which home meets the buyer’s saved minimum, so the buyer and agent have a specific tradeoff to discuss.</span>
-            </figcaption>
-          </figure>
         </div>
       </section>
 
       <section className="approach-section" id="approach" aria-labelledby="approach-title" tabIndex={-1}>
-        <div className="site-container">
-          <div className="approach-heading">
-            <p className="section-label">Our approach</p>
-            <h2 id="approach-title">Progress starts with how the work gets done.</h2>
-          </div>
-          <div className="principle-grid">
-            {principles.map(({ title, text }) => (
-              <div className="principle" key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="connect-section" aria-labelledby="connect-title">
-        <div className="site-container connect-inner">
+        <div className="home-measure approach-spread">
+          <p className="section-label">Our approach</p>
           <div>
-            <h2 id="connect-title">Connect with R3LIA.</h2>
-            <p>We build technology around the everyday work of buying a home. If you have a question about our work or an idea to share, get in touch.</p>
-          </div>
-          <div className="action-row">
-            <Link className="button button-primary" href="/contact">Contact R3LIA</Link>
-            <a className="text-link" href={site.havn.url}>Explore HAVN</a>
+            <h2 id="approach-title">A buyer sends an agent five homes. By Friday, the hardest thing to find is why two of them mattered.</h2>
+            <p>That’s the part of real estate we build for. When the reasons stay with the shortlist, an agent can pick up the conversation where it ended. The next call can go to the question that’s still open, instead of piecing the search back together.</p>
+            <Link className="text-link" href="/contact">Contact R3LIA</Link>
           </div>
         </div>
       </section>

@@ -33,7 +33,14 @@ export function pageMetadata({ title, description, path }: { title: string; desc
   const isHome = path === "/";
   const socialTitle = isHome ? `${site.name} | ${title}` : `${title} | ${site.name}`;
   const url = new URL(path, site.url);
-  const image = { url: "/images/r3lia-social.png", width: 1200, height: 630, alt: "R3LIA Realty. Real estate, designed to work better." };
+  const image = {
+    url: isHome ? "/images/r3lia-home-social.jpg" : "/images/r3lia-social.png",
+    width: 1200,
+    height: 630,
+    alt: isHome
+      ? "An agent and buyer compare two homes and a floor plan at a kitchen table."
+      : "R3LIA Realty. Real estate, designed to work better."
+  };
 
   return {
     title: isHome ? { absolute: socialTitle } : title,
