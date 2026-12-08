@@ -17,7 +17,8 @@ export const site = {
     url: "https://havnway.com/",
     operatorStatement: "HAVN is a buyer decision workspace built and operated by Rate Rebate Realty, PLLC, doing business as R3LIA Realty.",
     summary: "HAVN gives home buyers a place to revisit homes, save what matters, compare options, and ask questions about a property.",
-    availability: "Agent access to HAVN is available by personalized invitation. Invited agents, including agents at other brokerages, can create and share three free buyer workspaces before setting up a HAVN account. Agents stay with their own brokerages.",
+    availability: "Agent access to HAVN is available by personalized invitation. Try HAVN with up to three buyer workspaces, free for 30 days.",
+    trialDetails: "Your trial starts when you create your first workspace. Sign up before creating a fourth workspace or to continue after your trial ends.",
     afterThreeWorkspacesUrl: "https://havnway.com/about#after-three-workspaces"
   },
   legal: {

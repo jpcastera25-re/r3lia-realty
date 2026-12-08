@@ -29,7 +29,8 @@ export default function HavnPage() {
           <h2 id="availability-heading">Agent access</h2>
           <div>
             <p>{havn.availability}</p>
-            <a className="text-link" href={havn.afterThreeWorkspacesUrl}>What happens after three free workspaces?</a>
+            <p>{havn.trialDetails}</p>
+            <a className="text-link" href={havn.afterThreeWorkspacesUrl}>How does the free trial work?</a>
           </div>
         </section>
 
@@ -48,7 +49,7 @@ export default function HavnPage() {
         <section className={styles.detail} aria-labelledby="operator-heading">
           <h2 id="operator-heading">Operator and brokerage</h2>
           <div>
-            <p>{havn.operatorStatement} Any brokerage relationship with R3LIA Realty is established separately from using HAVN.</p>
+            <p>{havn.operatorStatement} Agents stay with their own brokerages. Any brokerage relationship with R3LIA Realty is established separately from using HAVN.</p>
             <p className={styles.license}>{legal.licenseLine}</p>
             <Link className="text-link" href="/contact">Contact R3LIA</Link>
           </div>
