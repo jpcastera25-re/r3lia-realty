@@ -1,4 +1,3 @@
-import { InquiryForm } from "@/components/InquiryForm";
 import { pageMetadata, site } from "@/lib/site";
 import styles from "./contact.module.css";
 
@@ -10,6 +9,7 @@ export const metadata = pageMetadata({
 
 export default function ContactPage() {
   const { email, phone, phoneHref } = site.contact;
+  const emailHref = "mailto:" + email;
 
   return (
     <section className={"page-intro " + styles.contactPage} aria-labelledby="contact-title">
@@ -20,12 +20,27 @@ export default function ContactPage() {
           <p className={"section-copy " + styles.copy}>
             Ask us about HAVN, or tell us what you keep doing twice when you work with a buyer.
           </p>
-          <address className={styles.direct}>
-            <a className="text-link" href={"mailto:" + email}>{email}</a>
-            <a className="text-link" href={phoneHref}>{phone}</a>
-          </address>
         </div>
-        <InquiryForm />
+        <div className={styles.card}>
+          <h2 className={styles.formTitle}>Let’s talk.</h2>
+          <address className={styles.direct}>
+            <div>
+              <p>Email us</p>
+              <a className="text-link" href={emailHref}>
+                {email}<span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div>
+              <p>Call us</p>
+              <a className="text-link" href={phoneHref}>
+                {phone}<span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </address>
+          <a className="button button-primary" href={emailHref}>
+            Get in touch<span aria-hidden="true">&nbsp;→</span>
+          </a>
+        </div>
       </div>
     </section>
   );
